@@ -22,6 +22,7 @@
  */    
 
 #include "toolbox.h"
+#include <fitsio.h>
 
 void Mat3::eulerZXZ(double alpha, double beta, double gamma){
   Mat3 b(cos(gamma),sin(gamma),0,-sin(gamma),cos(gamma),0,0,0,1);
@@ -60,4 +61,32 @@ QRgb jet(double f, int alpha){
   while (f>fv[i]) ++i;
   Vec3 col = cv[i-1]*((fv[i]-f)/(fv[i]-fv[i-1])) + cv[i]*((f-fv[i-1])/(fv[i]-fv[i-1]));
   return qRgba(col[0]*255, col[1]*255,col[2]*255,alpha);
+}
+
+void analyseFits(string filename){
+  fitsfile *fptr;
+  int status=0, match=0, exact=0,hdunum=0, hdutype=0,ncols=0;
+  char colname[80];
+  fftopn(&fptr, filename.c_str(), READONLY, &status);
+  status = 0;
+  fits_get_num_hdus(fptr, &hdunum, &status);
+  cout << "nbr de hdu dans le fichier: " << hdunum << endl;
+
+  for (int h = 1; h < hdunum+1; h++){
+    fits_movabs_hdu(fptr, h, &hdutype, &status);
+    if (hdutype == BINARY_TBL){
+      cout << "Table trouvee dans hdu: " << h << endl;
+      fits_get_num_cols(fptr, &ncols, &status);
+      cout << "nbr de col dans le hdu: " << ncols << endl;
+      for (int cn = 1; cn < ncols +1; cn++){
+	fits_get_colname(fptr, 0, "*", colname, &match, &status);
+	cout << "colnum : " << cn << "colname : " << colname << ", colfound: " << match << endl;
+      }
+    }
+    else{
+      cout << "Rien dans hdu: " << h << endl;
+    }
+    
+  }
+  fits_close_file(fptr, &status);
 }

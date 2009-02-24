@@ -140,4 +140,6 @@ ostream & operator << (ostream &os,  Vec3 & v);
 
 QRgb jet(double value, int alpha = 255);
 
+void analyseFits(string filename);
+
 #endif

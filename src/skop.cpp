@@ -59,17 +59,18 @@ void Skop::openMap()
     QString fn = QFileDialog::getOpenFileName(this, 
 					      "Open a new map","Select an healpix map file","Healpix Files (*.fits)");
     if ( !fn.isEmpty() ){
-	statusBar()->showMessage( tr("Loading %1").arg(fn));
-	SphericalField * hmap = SphericalField::readFits(fn.toAscii().data());
-	mapList->insertRows(0,1);
-	QModelIndex inserted = mapList->index(0, 0);
-	QVariant v;
-	v.setValue(hmap);
-	mapList->setData(inserted, v,Qt::UserRole);
-	mapList->setData(inserted,QFileInfo(QString(hmap->name().c_str())).baseName());
-	mapList->setData(inserted,hmap->getMin(), MinValRole);
-	mapList->setData(inserted,hmap->getMax(), MaxValRole);
-	//new QListWidgetItem(tr("file %1").arg(fn), mapList);
+      statusBar()->showMessage( tr("Loading %1").arg(fn));
+      analyseFits(fn.toAscii().data());
+      SphericalField * hmap = SphericalField::readFits(fn.toAscii().data());
+      mapList->insertRows(0,1);
+      QModelIndex inserted = mapList->index(0, 0);
+      QVariant v;
+      v.setValue(hmap);
+      mapList->setData(inserted, v,Qt::UserRole);
+      mapList->setData(inserted,QFileInfo(QString(hmap->name().c_str())).baseName());
+      mapList->setData(inserted,hmap->getMin(), MinValRole);
+      mapList->setData(inserted,hmap->getMax(), MaxValRole);
+      //new QListWidgetItem(tr("file %1").arg(fn), mapList);
     }
     
 }
