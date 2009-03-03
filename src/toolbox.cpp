@@ -63,7 +63,8 @@ QRgb jet(double f, int alpha){
   return qRgba(col[0]*255, col[1]*255,col[2]*255,alpha);
 }
 
-void analyseFits(string filename){
+QStringListModel * analyseFits(string filename){
+  QStringListModel * collist = new QStringListModel();
   fitsfile *fptr;
   int status=0, match=0, exact=0,hdunum=0, hdutype=0,ncols=0;
   char colname[80];
